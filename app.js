@@ -10,7 +10,7 @@ const sahne = $('deri'), deri = $('f-deri'), adet = $('f-adet'), yer = $('f-yer'
 const radyolar = [...document.querySelectorAll('input[name=deri]')];
 
 function mesajYaz() {
-  mesaj.value = `Merhaba, profesyonel çalışma taburesi için sipariş bilgisi almak istiyorum.
+  mesaj.value = `Merhaba, profesyonel çalışma taburesi siparişi vermek istiyorum.
 Deri: ${deriler[deri.value][0]}
 Adet: ${Math.max(1, parseInt(adet.value, 10) || 1)}
 Çalışma alanı: ${yer.value}`;

@@ -35,6 +35,8 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .flip .copy{left:calc(var(--h)*.8 + 3vw);right:var(--gut);width:auto;max-width:620px}
 
 .lead{margin-top:26px;font-size:clamp(18px,1.4vw,21px);max-width:30em;color:#d6d6d6}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:28px;color:#d6d6d6}
+.price b{color:#fff;font-size:clamp(28px,2.4vw,38px);font-stretch:112%;letter-spacing:-.01em;line-height:1.1}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
 .btn:hover{background:#b50c15}
@@ -86,6 +88,10 @@ dd{margin:0}
 .parts span{color:#b9b9b9}
 
 .order p{margin-top:18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:14px clamp(20px,2.6vw,44px);margin-top:22px}
+.facts div{display:block;padding:0;border:0}
+.facts dt{font-weight:400;font-size:15px}
+.facts dd{font-size:clamp(19px,1.6vw,24px);font-weight:700;line-height:1.25;white-space:nowrap}
 form{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:28px 0 22px}
 .wide{grid-column:1/-1}
 .f label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
@@ -99,7 +105,9 @@ footer img{margin-right:auto}
 
 @media(max-width:1180px){.top nav a:not(.nav-cta){display:none}}
 @media(max-width:1080px) and (min-width:901px){h1{font-size:50px}h2{font-size:31px}.lead{font-size:17px}.picker{grid-template-columns:repeat(2,minmax(0,1fr))}dl div{grid-template-columns:90px 1fr;padding:12px 0}}
-@media(max-height:820px) and (min-width:901px),(max-width:1280px) and (min-width:901px){textarea{height:92px}.order h2{font-size:clamp(28px,3vw,40px)}.order p{margin-top:12px}form{gap:12px;margin:18px 0 16px}}
+@media(max-height:820px) and (min-width:901px),(max-width:1280px) and (min-width:901px){textarea{height:92px}.order h2{font-size:clamp(28px,3vw,40px)}.order p{margin-top:12px}.facts{margin-top:14px}form{gap:12px;margin:18px 0 16px}}
+@media(max-width:1080px){.facts{gap:12px 16px}.facts dd{font-size:clamp(16px,4.7vw,18px)}}
+@media(max-width:1080px) and (min-width:901px){.order .f label{margin-bottom:3px}.order form{gap:9px;margin:14px 0}.order .note{font-size:14px;margin-top:10px}}
 @media(max-width:900px){
   .top{padding-block:16px;justify-content:space-between}
   textarea{height:150px}
@@ -110,7 +118,7 @@ footer img{margin-right:auto}
   .copy,.flip .copy{position:relative;inset:auto;transform:none;width:auto;max-width:none;padding:36px var(--gut) 56px}
   .hero{background:#040404}
   .hero .copy{padding-top:112px;padding-bottom:20px}
-  .lead{margin-top:18px}.acts{margin-top:24px}
+  .lead{margin-top:18px}.price{margin-top:20px}.acts{margin-top:24px}
   .stage{padding-top:0}
   .room{position:absolute;inset:0 0 auto}
   .stage .copy{padding-top:calc(100vw*1402/1122 + 28px)}
