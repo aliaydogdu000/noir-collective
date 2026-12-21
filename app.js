@@ -34,7 +34,13 @@ $('form').addEventListener('submit', e => e.preventDefault());
 $('gonder').addEventListener('click', () => {
   const tamam = () => { durum.textContent = 'Mesaj kopyalandı. Instagram sohbetine yapıştırıp gönderin.'; };
   const olmadi = () => { mesaj.select(); durum.textContent = 'Kopyalanamadı. Mesajı seçip elle kopyalayın.'; };
-  if (navigator.clipboard) navigator.clipboard.writeText(mesaj.value).then(tamam, olmadi);
+  // In-app browsers (Instagram's included) often block the clipboard API, so try the older way first.
+  mesaj.focus({ preventScroll: true });
+  mesaj.select();
+  let oldu = false;
+  try { oldu = document.execCommand('copy'); } catch {}
+  if (oldu) tamam();
+  else if (navigator.clipboard) navigator.clipboard.writeText(mesaj.value).then(tamam, olmadi);
   else olmadi();
 });
 
