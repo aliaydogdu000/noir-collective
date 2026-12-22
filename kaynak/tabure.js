@@ -67,7 +67,7 @@ const smoother = t => (t = MU.clamp(t, 0, 1), t * t * t * (t * (t * 6 - 15) + 10
 
 function measure() {
   small = innerWidth <= 900; W = view.clientWidth; H = view.clientHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2 : 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 2 : 1.75) * [1, .75, .6][level]);
   renderer.setSize(W, H, false); nameLabels();
   const top = track.getBoundingClientRect().top + scrollY;
   centres = chapters.map((c, i) => i ? top + c.offsetTop + c.offsetHeight / 2 - innerHeight / 2 : top);
@@ -188,18 +188,23 @@ function overlay() {
 }
 
 /* ---------- loop: draws only when something moves ---------- */
-let last = 0, floorMesh, spinTo = 0;
+let slow = 0, moved = false, last = 0, floorMesh, spinTo = 0;
+let before = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   if (!visible) { last = now; return; }
-  const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+  const real = Math.min(1, (now - last) / 1000 || .016), dt = Math.min(.05, real); last = now;
   let move = dirty; dirty = false;
-  if (cur !== raw) { const d = raw - cur; cur = calm || Math.abs(d) < .0004 ? raw : cur + d * (1 - Math.exp(-dt * 9)); move = true; }
+  if (cur !== raw) { const d = raw - cur; cur = calm || Math.abs(d) < .0004 ? raw : cur + d * (1 - Math.exp(-real * 9)); move = true; }
   if (intro < 1) { intro = Math.min(1, intro + dt / 1.9); move = true; }
   if (!holding && (Math.abs(dragV) > .001)) { drag += dragV * dt; dragV *= Math.exp(-dt * 3.2); move = true; }
   if (!holding && Math.abs(cur - raw) > .01 && drag) { drag *= Math.exp(-dt * 4); if (Math.abs(drag) < .001) drag = 0; }
   if (spin !== spinTo) { const d = spinTo - spin; spin = Math.abs(d) < .002 ? spinTo : spin + d * (1 - Math.exp(-dt * 4)); move = true; }
   if (Math.abs(roomNow.r - roomTo.r) + Math.abs(roomNow.g - roomTo.g) + Math.abs(roomNow.b - roomTo.b) > .002) { roomNow.lerp(roomTo, 1 - Math.exp(-dt * 6)); move = true; }
+  // weak device: below ~25 fps while moving, draw fewer pixels
+  const gap = now - before; before = now;
+  if (move && moved && gap > 40 && gap < 400) { if (++slow > 14 && level < 2) { level++; slow = 0; measure(); } } else if (move && slow) slow -= .5;
+  moved = move;
   if (move) render();
 }
 function fadeCopy() {
@@ -215,7 +220,7 @@ function fadeCopy() {
 }
 
 /* ---------- drag to turn ---------- */
-let lost = false, holding = false, px = 0, pt = 0;
+let level = 0, lost = false, holding = false, px = 0, pt = 0;
 function wireDrag() {
   const zone = track;
   zone.addEventListener('pointerdown', e => { if (e.target.closest('a,button,label,input,.copy .panel')) return; if (e.pointerType === 'mouse' && e.button) return; holding = true; px = e.clientX; pt = e.timeStamp; dragV = 0; track.classList.add('grab'); });
@@ -285,7 +290,7 @@ function start() {
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; visible = false; copies.forEach(c => c.removeAttribute('style')); document.documentElement.classList.remove('uc-boyut'); });
   canvas.addEventListener('webglcontextrestored', () => location.reload());
   wireDrag(); requestAnimationFrame(frame);
-  window.tabure = { setLeather, at(p) { intro = 1; cur = raw = p; spin = spinTo; roomNow.copy(roomTo); render(); }, get state() { return { cur, raw, drag }; } };
+  window.tabure = { setLeather, at(p) { intro = 1; cur = raw = p; spin = spinTo; roomNow.copy(roomTo); render(); }, get state() { return { cur, raw, drag, level }; } };
 }
 try { start(); } catch (e) { console.warn('3B sahne açılamadı', e); document.documentElement.classList.remove('uc-boyut'); }
 document.dispatchEvent(new Event('tabure-hazir'));
