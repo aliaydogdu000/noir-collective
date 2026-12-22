@@ -1,34 +1,40 @@
-const deriler = {
-  kroko: ['Gümüş kroko', 'Metalik yüzeyde timsah dokusu. Işığı en çok yakalayan seçenek.'],
-  bordo: ['Bordo kroko', 'Koyu bordo üzerinde derin kabartma. Loş ve koyu tonlu mekânlara yakışır.'],
-  holo: ['Holografik gümüş', 'Pürüzsüz yüzey, baktığınız açıya göre değişen pastel yansımalar.'],
-  gumus: ['Düz gümüş', 'Desensiz metalik deri ve belirgin dikiş. Krom ayakla aynı tonda.'],
-  ozel: ['Başka bir renk istiyorum', 'Kroko dokuda dilediğiniz rengi deneyin. Hangi tonların üretilebildiğini mesajda netleştiririz.'],
+const renkler = {
+  bordo: ['Bordo', 'Koyu ve sıcak bir ton. Loş ve koyu tonlu mekânlara yakışır.'],
+  siyah: ['Siyah', 'Her mekâna uyar, parlak metal ayakla güçlü bir kontrast kurar.'],
+  gumus: ['Gümüş', 'Işığı en çok yakalayan metalik yüzey. Metal ayakla aynı tonda.'],
+  holo: ['Holografik', 'Baktığınız açıya göre değişen pastel yansımalar.'],
+  ozel: ['Başka bir renk', 'Dilediğiniz rengi deneyin. Hangi tonların üretilebildiğini mesajda netleştiririz.'],
 };
+const dokular = { kroko: 'Kroko', duz: 'Düz' };
 const $ = id => document.getElementById(id);
-const deri = $('f-deri'), adet = $('f-adet'), yer = $('f-yer'), mesaj = $('f-mesaj'), durum = $('durum'), renk = $('ozel-renk');
-const radyolar = [...document.querySelectorAll('input[name=deri]')];
+const deri = $('f-deri'), doku = $('f-doku'), adet = $('f-adet'), yer = $('f-yer'), mesaj = $('f-mesaj'), durum = $('durum'), renk = $('ozel-renk');
+const radyolar = [...document.querySelectorAll('input[name=deri]')], dokuRadyo = [...document.querySelectorAll('input[name=doku]')];
 let renkSecildi = false;
 
 function mesajYaz() {
-  const ad = deriler[deri.value][0] + (deri.value === 'ozel' && renkSecildi ? ` (örnek renk: ${renk.value})` : '');
+  const ad = renkler[deri.value][0] + (deri.value === 'ozel' && renkSecildi ? ` (örnek renk: ${renk.value})` : '');
   mesaj.value = `Merhaba, profesyonel çalışma taburesi siparişi vermek istiyorum.
-Deri: ${ad}
+Renk: ${ad}
+Doku: ${dokular[doku.value]}
 Adet: ${Math.max(1, parseInt(adet.value, 10) || 1)}
 Çalışma alanı: ${yer.value}`;
 }
-function deriSec(k) {
-  deri.value = k;
+function deriSec(k, d = doku.value) {
+  deri.value = k; doku.value = d;
   radyolar.find(r => r.value === k).checked = true;
-  $('deri-aciklama').textContent = deriler[k][1];
+  dokuRadyo.find(r => r.value === d).checked = true;
+  document.querySelectorAll('.picker img[data-renk]').forEach(i => { i.src = `img/doku-${i.dataset.renk}-${d}.webp`; });
+  $('deri-aciklama').textContent = renkler[k][1];
   $('ozel-alan').hidden = k !== 'ozel';
-  window.tabure?.setLeather(k, renk.value);
+  window.tabure?.setLeather(k, d, renk.value);
   mesajYaz();
 }
+dokuRadyo.forEach(r => r.addEventListener('change', () => deriSec(deri.value, r.value)));
+doku.addEventListener('change', () => deriSec(deri.value));
 radyolar.forEach(r => r.addEventListener('change', () => deriSec(r.value)));
 deri.addEventListener('change', () => deriSec(deri.value));
 renk.addEventListener('input', () => { renkSecildi = true; deriSec('ozel'); });
-document.addEventListener('tabure-hazir', () => { if (deri.value !== 'bordo') deriSec(deri.value); });
+document.addEventListener('tabure-hazir', () => deriSec(deri.value));
 adet.addEventListener('input', mesajYaz);
 yer.addEventListener('change', mesajYaz);
 
@@ -53,4 +59,4 @@ $('gonder').addEventListener('click', () => {
 });
 
 // Browsers may restore form choices after a reload, so sync once.
-deriSec(radyolar.find(r => r.checked)?.value || 'bordo');
+deriSec(radyolar.find(r => r.checked)?.value || 'bordo', dokuRadyo.find(r => r.checked)?.value || 'kroko');

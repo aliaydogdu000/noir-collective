@@ -164,18 +164,20 @@ export function makeMaterials(tex) {
   };
 }
 
+// Colours; the grain (croc or smooth) is chosen separately.
 export const LEATHERS = {
-  kroko: { color: '#d3d3d8', metalness: 1, roughness: .21, croc: 1, tint: 0, thread: '#d9d9dd', room: '#cabfe0' },
-  bordo: { color: '#5e1016', metalness: .15, roughness: .42, croc: 1, tint: 1, coat: .3, thread: '#2a0709', room: '#231315' },
-  holo: { color: '#e4e7ef', metalness: .9, roughness: .3, croc: 0, tint: 0, iri: 1, thread: '#d5d9e4', room: '#a6b39c' },
-  gumus: { color: '#c3c4c8', metalness: 1, roughness: .27, croc: 0, tint: 0, thread: '#a9aaaf', room: '#40444b' },
+  bordo: { color: '#5e1016', smooth: '#470a10', metalness: .15, roughness: .42, coat: .3, thread: '#2a0709', room: '#231315' },
+  siyah: { color: '#121214', metalness: .1, roughness: .4, coat: .4, thread: '#26262a', room: '#d2ccc2' },
+  gumus: { color: '#cfcfd4', metalness: 1, roughness: .23, thread: '#c6c7cb', room: '#cabfe0' },
+  holo: { color: '#e4e7ef', metalness: .9, roughness: .3, iri: 1, thread: '#d5d9e4', room: '#a6b39c' },
 };
-export function dressLeather(mats, tex, L) {
+export function dressLeather(mats, tex, L, croc) {
+  const tint = croc && L.metalness < .5;
   for (const [m, s] of [[mats.top, 'Top'], [mats.side, 'Side']]) {
-    m.color.set(L.color); m.metalness = L.metalness; m.roughness = L.roughness;
+    m.color.set(croc ? L.color : L.smooth || L.color); m.metalness = L.metalness; m.roughness = L.roughness;
     m.clearcoat = L.coat || 0; m.clearcoatRoughness = .28; m.iridescence = L.iri || 0;
-    m.normalMap = tex[(L.croc ? 'croc' : 'flat') + s]; m.normalScale.setScalar(L.croc ? 1 : .6);
-    m.map = L.tint ? tex['croc' + s + 'Tint'] : null; m.needsUpdate = true;
+    m.normalMap = tex[(croc ? 'croc' : 'flat') + s]; m.normalScale.setScalar(croc ? 1 : .6);
+    m.map = tint ? tex['croc' + s + 'Tint'] : null; m.needsUpdate = true;
   }
   mats.thread.color.set(L.thread);
 }

@@ -232,14 +232,14 @@ function wireDrag() {
 }
 
 /* ---------- public: leather choice ---------- */
-function setLeather(k, hex) {
+function setLeather(k, grain, hex) {
   if (k === 'ozel') {
     custom = hex; const c = new Color(hex), h = {}; c.getHSL(h);
     const room = '#' + new Color().setHSL(h.h, Math.min(.22, h.s * .4), h.l < .45 ? .74 : .05).getHexString();
-    LEATHERS.ozel = { color: hex, metalness: .12, roughness: .34, croc: 1, tint: 1, coat: .5, thread: '#' + c.clone().multiplyScalar(.55).getHexString(), room };
+    LEATHERS.ozel = { color: hex, metalness: .12, roughness: .34, coat: .5, thread: '#' + c.clone().multiplyScalar(.55).getHexString(), room };
   }
   const same = leather === k; leather = k;
-  dressLeather(mats, tex, LEATHERS[k]); roomTo.set(LEATHERS[k].room);
+  dressLeather(mats, tex, LEATHERS[k], grain !== 'duz'); roomTo.set(LEATHERS[k].room);
   if (!same && !calm) spinTo += Math.PI * 2 / 3;
   if (calm) roomNow.copy(roomTo);
   for (const key in env) if (key.startsWith('ozel') && key !== 'ozel' + custom) { env[key].dispose(); delete env[key]; }
@@ -280,7 +280,8 @@ function start() {
   catcher = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .4, depthWrite: false }));
   catcher.rotation.x = -Math.PI / 2; catcher.position.y = .002; catcher.receiveShadow = true; catcher.renderOrder = 2; scene.add(catcher);
 
-  setLeather(document.querySelector('input[name=deri]:checked')?.value in LEATHERS ? document.querySelector('input[name=deri]:checked').value : 'bordo');
+  const chosen = n => document.querySelector(`input[name=${n}]:checked`)?.value;
+  setLeather(chosen('deri') in LEATHERS ? chosen('deri') : 'bordo', chosen('doku'));
   roomNow.copy(roomTo); spinTo = spin = 0;
   document.documentElement.classList.add('uc-boyut');
   measure(); cur = raw; fadeCopy(); render();
