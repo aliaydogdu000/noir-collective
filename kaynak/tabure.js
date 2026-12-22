@@ -290,6 +290,7 @@ function start() {
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; visible = false; copies.forEach(c => c.removeAttribute('style')); document.documentElement.classList.remove('uc-boyut'); });
   canvas.addEventListener('webglcontextrestored', () => location.reload());
   wireDrag(); requestAnimationFrame(frame);
+  new ResizeObserver(() => { if (!lost) { fitPoses(); dirty = true; } }).observe(copies[copies.length - 1]); // colour row opens and closes
   window.tabure = { setLeather, at(p) { intro = 1; cur = raw = p; spin = spinTo; roomNow.copy(roomTo); render(); }, get state() { return { cur, raw, drag, level }; } };
 }
 try { start(); } catch (e) { console.warn('3B sahne açılamadı', e); document.documentElement.classList.remove('uc-boyut'); }

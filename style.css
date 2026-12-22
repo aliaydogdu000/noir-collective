@@ -80,6 +80,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .pick .copy .own{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:16px;font-weight:600}
 .own input{width:56px;height:44px;padding:3px;border:1px solid currentColor;border-radius:10px;background:none;cursor:pointer}
 .pick .copy .acts{margin-top:20px}
+.pick .copy .fiyat{margin-top:14px;font-size:16px}
 .pick .copy .hint{margin-top:16px;font-size:14px}
 
 .photos{background:#f5f5f7;color:#1d1d1f;padding:clamp(76px,9vw,150px) 0}
@@ -145,6 +146,7 @@ footer img{margin-right:auto}
   .pick .copy h2{font-size:30px}
   .pick .copy .about{margin-top:14px;font-size:16px}
   .pick .copy .acts{margin-top:12px}.pick .copy .btn{width:100%}
+  .pick .copy .fiyat{margin-top:8px;font-size:15px}
   .pick .copy .hint{margin-top:8px;font-size:13px}
   .who{grid-template-columns:1fr}.who h2{position:static}
   dl div{grid-template-columns:104px 1fr;gap:16px}
