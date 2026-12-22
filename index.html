@@ -21,9 +21,9 @@
 <link rel="icon" href="favicon.png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('uc-boyut')}catch(e){}</script>
-<link rel="modulepreload" href="tabure.js?v=3">
+<link rel="modulepreload" href="tabure.js?v=4">
 <link rel="preload" href="font/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Noir Collective","url":"https://noircollective.store/","logo":"https://noircollective.store/apple-touch-icon.png","sameAs":["https://www.instagram.com/nqir.co/"]}
 </script>
@@ -47,11 +47,11 @@
 
 <main id="ust">
 
-<div class="track" data-tone="light">
+<div class="track">
   <div class="view" aria-hidden="true">
     <canvas></canvas>
     <svg></svg>
-    <img class="still" src="img/siyah-kroko-1122.webp" srcset="img/siyah-kroko-640.webp 640w,img/siyah-kroko-1122.webp 1122w" sizes="100vw" width="1122" height="1402" alt="" loading="lazy">
+    <img class="still" src="img/bordo-kroko-1122.webp" srcset="img/bordo-kroko-640.webp 640w,img/bordo-kroko-1122.webp 1122w" sizes="100vw" width="1122" height="1402" alt="" loading="lazy">
   </div>
   <div class="chapters">
     <section class="ch hero"><div class="pin"><div class="copy">
@@ -62,7 +62,7 @@
 
     <section class="ch end" id="katmanlar"><div class="pin"><div class="copy">
       <h2>Deri, sizin seçiminiz.</h2>
-      <p>Metalik kroko, bordo kroko, holografik ya da düz gümüş. Döşeme, stüdyonuza göre özelleştirilir.</p>
+      <p>Bordo kroko, gümüş kroko, holografik ya da düz gümüş. Döşeme, stüdyonuza göre özelleştirilir.</p>
     </div></div></section>
 
     <section class="ch"><div class="pin"><div class="copy">
@@ -98,13 +98,13 @@
       <h2>Derisini seçin.</h2>
       <fieldset class="picker">
         <legend>Deri</legend>
-        <label><input type="radio" name="deri" value="kroko" checked><img src="img/doku-kroko.webp" width="64" height="64" alt=""><span>Gümüş kroko</span></label>
-        <label><input type="radio" name="deri" value="bordo"><img src="img/doku-bordo.webp" width="64" height="64" alt=""><span>Bordo kroko</span></label>
+        <label><input type="radio" name="deri" value="bordo" checked><img src="img/doku-bordo.webp" width="64" height="64" alt=""><span>Bordo kroko</span></label>
+        <label><input type="radio" name="deri" value="kroko"><img src="img/doku-kroko.webp" width="64" height="64" alt=""><span>Gümüş kroko</span></label>
         <label><input type="radio" name="deri" value="holo"><img src="img/doku-holo.webp" width="64" height="64" alt=""><span>Holografik</span></label>
         <label><input type="radio" name="deri" value="gumus"><img src="img/doku-gumus.webp" width="64" height="64" alt=""><span>Düz gümüş</span></label>
         <label><input type="radio" name="deri" value="ozel"><i class="wheel"></i><span>Başka renk</span></label>
       </fieldset>
-      <p class="about" id="deri-aciklama" aria-live="polite">Metalik yüzeyde timsah dokusu. Işığı en çok yakalayan seçenek.</p>
+      <p class="about" id="deri-aciklama" aria-live="polite">Koyu bordo üzerinde derin kabartma. Loş ve koyu tonlu mekânlara yakışır.</p>
       <p class="own" id="ozel-alan" hidden><label for="ozel-renk">Denemek istediğiniz renk</label><input type="color" id="ozel-renk" value="#1f4d3a"></p>
       <p class="fiyat">Her deri ve renk aynı fiyat: <b>6.499&nbsp;TL</b></p>
       <p class="acts"><a class="btn" href="#siparis">Bu deriyle sipariş ver</a></p>
@@ -157,12 +157,12 @@
     <p>Seçiminizi yapın, mesajınız hazır olsun. Tabure 6.499 TL, KDV ve kargo dahil. Teslimat 7–14 iş günü.</p>
     <form id="form">
       <div class="f"><label for="f-deri">Deri</label>
-        <select id="f-deri"><option value="kroko">Gümüş kroko</option><option value="bordo">Bordo kroko</option><option value="holo">Holografik gümüş</option><option value="gumus">Düz gümüş</option><option value="ozel">Başka bir renk istiyorum</option></select></div>
+        <select id="f-deri"><option value="bordo">Bordo kroko</option><option value="kroko">Gümüş kroko</option><option value="holo">Holografik gümüş</option><option value="gumus">Düz gümüş</option><option value="ozel">Başka bir renk istiyorum</option></select></div>
       <div class="f"><label for="f-adet">Adet</label><input id="f-adet" type="number" inputmode="numeric" min="1" max="999" value="1"></div>
       <div class="f wide"><label for="f-yer">Çalışma alanınız</label>
         <select id="f-yer"><option>Dövme stüdyosu</option><option>Güzellik merkezi</option><option>Tırnak stüdyosu</option><option>Diş kliniği</option><option>Ofis / atölye</option><option>Diğer</option></select></div>
       <div class="f wide"><label for="f-mesaj">Mesajınız</label><textarea id="f-mesaj" rows="4">Merhaba, profesyonel çalışma taburesi siparişi vermek istiyorum.
-Deri: Gümüş kroko
+Deri: Bordo kroko
 Adet: 1
 Çalışma alanı: Dövme stüdyosu</textarea></div>
     </form>
@@ -178,7 +178,7 @@ Adet: 1
   <p><a href="https://www.instagram.com/nqir.co/" target="_blank" rel="noopener">Instagram: @nqir.co</a></p>
   <p>© 2026 Noir Collective</p>
 </footer>
-<script src="app.js?v=4" defer></script>
-<script type="module" src="tabure.js?v=3" onerror="document.documentElement.classList.remove('uc-boyut')"></script>
+<script src="app.js?v=5" defer></script>
+<script type="module" src="tabure.js?v=4" onerror="document.documentElement.classList.remove('uc-boyut')"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@ function deriSec(k) {
 radyolar.forEach(r => r.addEventListener('change', () => deriSec(r.value)));
 deri.addEventListener('change', () => deriSec(deri.value));
 renk.addEventListener('input', () => { renkSecildi = true; deriSec('ozel'); });
-document.addEventListener('tabure-hazir', () => { if (deri.value !== 'kroko') deriSec(deri.value); });
+document.addEventListener('tabure-hazir', () => { if (deri.value !== 'bordo') deriSec(deri.value); });
 adet.addEventListener('input', mesajYaz);
 yer.addEventListener('change', mesajYaz);
 
@@ -53,4 +53,4 @@ $('gonder').addEventListener('click', () => {
 });
 
 // Browsers may restore form choices after a reload, so sync once.
-deriSec(radyolar.find(r => r.checked)?.value || 'kroko');
+deriSec(radyolar.find(r => r.checked)?.value || 'bordo');

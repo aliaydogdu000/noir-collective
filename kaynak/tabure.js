@@ -61,8 +61,8 @@ const POSES = [
 
 const S = { ...POSES[0] };
 let small, W, H, raw = 0, cur = -1, dirty = true, visible = true, centres = [];
-let drag = 0, dragV = 0, intro = calm ? 1 : 0, spin = 0, leather = 'kroko', custom = '#1f4d3a';
-const roomNow = new Color(LEATHERS.kroko.room), roomTo = roomNow.clone(), bg = new Color(), tmp = new Color();
+let drag = 0, dragV = 0, intro = calm ? 1 : 0, spin = 0, leather = 'bordo', custom = '#1f4d3a';
+const roomNow = new Color(LEATHERS.bordo.room), roomTo = roomNow.clone(), bg = new Color(), tmp = new Color();
 const smoother = t => (t = MU.clamp(t, 0, 1), t * t * t * (t * (t * 6 - 15) + 10));
 
 function measure() {
@@ -141,7 +141,10 @@ function render() {
   floorMesh.visible = catcher.visible = S.el > 0;
   catcher.material.opacity = day ? .34 : .5;
   sun.castShadow = S.cover < .5 || S.focus > .5;
-  view.style.backgroundColor = '#' + bg.getHexString();
+  // text over the stage follows the colour that is on screen now, not the one it is heading to
+  const zemin = '#' + bg.getHexString(), ink = .2126 * bg.r + .7152 * bg.g + .0722 * bg.b > .18 ? '#000' : '#fff';
+  view.style.backgroundColor = zemin;
+  if (zemin !== shown) { shown = zemin; track.style.setProperty('--room', zemin); track.style.setProperty('--ink', ink); }
   renderer.render(scene, cam);
   overlay();
 }
@@ -220,7 +223,7 @@ function fadeCopy() {
 }
 
 /* ---------- drag to turn ---------- */
-let level = 0, lost = false, holding = false, px = 0, pt = 0;
+let shown = '', level = 0, lost = false, holding = false, px = 0, pt = 0;
 function wireDrag() {
   const zone = track;
   zone.addEventListener('pointerdown', e => { if (e.target.closest('a,button,label,input,.copy .panel')) return; if (e.pointerType === 'mouse' && e.button) return; holding = true; px = e.clientX; pt = e.timeStamp; dragV = 0; track.classList.add('grab'); });
@@ -232,7 +235,7 @@ function wireDrag() {
 function setLeather(k, hex) {
   if (k === 'ozel') {
     custom = hex; const c = new Color(hex), h = {}; c.getHSL(h);
-    const room = '#' + new Color().setHSL(h.h, Math.min(.22, h.s * .4), h.l < .45 ? .74 : .22).getHexString();
+    const room = '#' + new Color().setHSL(h.h, Math.min(.22, h.s * .4), h.l < .45 ? .74 : .05).getHexString();
     LEATHERS.ozel = { color: hex, metalness: .12, roughness: .34, croc: 1, tint: 1, coat: .5, thread: '#' + c.clone().multiplyScalar(.55).getHexString(), room };
   }
   const same = leather === k; leather = k;
@@ -240,11 +243,8 @@ function setLeather(k, hex) {
   if (!same && !calm) spinTo += Math.PI * 2 / 3;
   if (calm) roomNow.copy(roomTo);
   for (const key in env) if (key.startsWith('ozel') && key !== 'ozel' + custom) { env[key].dispose(); delete env[key]; }
-  view.closest('.track').style.setProperty('--ink', lum(LEATHERS[k].room) > .3 ? '#111' : '#fff');
-  track.dataset.tone = lum(LEATHERS[k].room) > .3 ? 'light' : 'dark';
   dirty = true;
 }
-const lum = h => { const c = new Color(h); return .2126 * c.r + .7152 * c.g + .0722 * c.b; };
 
 /* ---------- start ---------- */
 function start() {
@@ -280,14 +280,14 @@ function start() {
   catcher = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .4, depthWrite: false }));
   catcher.rotation.x = -Math.PI / 2; catcher.position.y = .002; catcher.receiveShadow = true; catcher.renderOrder = 2; scene.add(catcher);
 
-  setLeather(document.querySelector('input[name=deri]:checked')?.value in LEATHERS ? document.querySelector('input[name=deri]:checked').value : 'kroko');
+  setLeather(document.querySelector('input[name=deri]:checked')?.value in LEATHERS ? document.querySelector('input[name=deri]:checked').value : 'bordo');
   roomNow.copy(roomTo); spinTo = spin = 0;
   document.documentElement.classList.add('uc-boyut');
   measure(); cur = raw; fadeCopy(); render();
   addEventListener('scroll', () => { readScroll(); fadeCopy(); }, { passive: true });
   new ResizeObserver(measure).observe(view); addEventListener('resize', measure); addEventListener('load', measure);
   new IntersectionObserver(e => { visible = !lost && e[0].isIntersecting; dirty = true; }).observe(track);
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; visible = false; copies.forEach(c => c.removeAttribute('style')); document.documentElement.classList.remove('uc-boyut'); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; visible = false; copies.forEach(c => c.removeAttribute('style')); track.removeAttribute('style'); document.documentElement.classList.remove('uc-boyut'); });
   canvas.addEventListener('webglcontextrestored', () => location.reload());
   wireDrag(); requestAnimationFrame(frame);
   new ResizeObserver(() => { if (!lost) { fitPoses(); dirty = true; } }).observe(copies[copies.length - 1]); // colour row opens and closes

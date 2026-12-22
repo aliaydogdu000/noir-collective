@@ -167,7 +167,7 @@ export function makeMaterials(tex) {
 export const LEATHERS = {
   kroko: { color: '#d3d3d8', metalness: 1, roughness: .21, croc: 1, tint: 0, thread: '#d9d9dd', room: '#cabfe0' },
   bordo: { color: '#5e1016', metalness: .15, roughness: .42, croc: 1, tint: 1, coat: .3, thread: '#2a0709', room: '#231315' },
-  holo: { color: '#e4e7ef', metalness: .9, roughness: .3, croc: 0, tint: 0, iri: 1, thread: '#d5d9e4', room: '#7d8a73' },
+  holo: { color: '#e4e7ef', metalness: .9, roughness: .3, croc: 0, tint: 0, iri: 1, thread: '#d5d9e4', room: '#a6b39c' },
   gumus: { color: '#c3c4c8', metalness: 1, roughness: .27, croc: 0, tint: 0, thread: '#a9aaaf', room: '#40444b' },
 };
 export function dressLeather(mats, tex, L) {

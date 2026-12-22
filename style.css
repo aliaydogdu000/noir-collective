@@ -65,7 +65,7 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 .tag .n{font-size:18px;font-weight:650}.tag .s{font-size:15px;fill:#a1a1a6}
 .dim{opacity:0}.dim text{font-size:19px;font-weight:600}
 
-.pick .copy{color:var(--ink);transition:color .5s}
+.pick .copy{color:var(--ink)}
 .pick .copy p{color:inherit}
 .picker{border:0;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:460px}
 .picker legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -140,6 +140,7 @@ footer img{margin-right:auto}
   .acts{margin-top:18px}
   .tag .n{font-size:15px}.tag .s{font-size:13px}.dim text{font-size:16px}
   .uc-boyut .pick .pin{padding-bottom:3svh}
+  .uc-boyut .pick .copy::before{content:"";position:absolute;z-index:-1;inset:-28px calc(var(--gut)*-1) -12svh;background:linear-gradient(#0000,var(--room,#0000) 56px)}
   .picker{margin-top:16px;gap:6px;max-width:none}
   .picker label{font-size:13px;gap:8px}
   .picker img,.wheel,.picker input{width:50px;height:50px}
