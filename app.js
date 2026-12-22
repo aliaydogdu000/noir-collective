@@ -2,14 +2,14 @@ const renkler = {
   bordo: ['Bordo', 'Koyu ve sıcak bir ton. Loş ve koyu tonlu mekânlara yakışır.'],
   siyah: ['Siyah', 'Her mekâna uyar, parlak metal ayakla güçlü bir kontrast kurar.'],
   gumus: ['Gümüş', 'Işığı en çok yakalayan metalik yüzey. Metal ayakla aynı tonda.'],
-  holo: ['Holografik', 'Baktığınız açıya göre değişen pastel yansımalar.'],
+  holo: ['Holografik', 'Baktığınız açıya göre değişen pastel yansımalar. Yalnızca düz dokuda üretilir.'],
   ozel: ['Başka bir renk', 'Dilediğiniz rengi deneyin. Hangi tonların üretilebildiğini mesajda netleştiririz.'],
 };
 const dokular = { kroko: 'Kroko', duz: 'Düz' };
 const $ = id => document.getElementById(id);
 const deri = $('f-deri'), doku = $('f-doku'), adet = $('f-adet'), yer = $('f-yer'), mesaj = $('f-mesaj'), durum = $('durum'), renk = $('ozel-renk');
 const radyolar = [...document.querySelectorAll('input[name=deri]')], dokuRadyo = [...document.querySelectorAll('input[name=doku]')];
-let renkSecildi = false;
+let renkSecildi = false, dokuTercih = 'kroko';
 
 function mesajYaz() {
   const ad = renkler[deri.value][0] + (deri.value === 'ozel' && renkSecildi ? ` (örnek renk: ${renk.value})` : '');
@@ -19,18 +19,22 @@ Doku: ${dokular[doku.value]}
 Adet: ${Math.max(1, parseInt(adet.value, 10) || 1)}
 Çalışma alanı: ${yer.value}`;
 }
-function deriSec(k, d = doku.value) {
+// Holographic leather only comes smooth; the other colours go back to the grain picked before.
+function deriSec(k, tercih) {
+  if (tercih) dokuTercih = tercih;
+  const holo = k === 'holo', d = holo ? 'duz' : dokuTercih;
+  dokuRadyo.find(r => r.value === 'kroko').disabled = doku.querySelector('[value=kroko]').disabled = holo;
   deri.value = k; doku.value = d;
   radyolar.find(r => r.value === k).checked = true;
   dokuRadyo.find(r => r.value === d).checked = true;
-  document.querySelectorAll('.picker img[data-renk]').forEach(i => { i.src = `img/doku-${i.dataset.renk}-${d}.webp`; });
+  document.querySelectorAll('.picker img[data-renk]').forEach(i => { i.src = `img/doku-${i.dataset.renk}-${dokuTercih}.webp`; });
   $('deri-aciklama').textContent = renkler[k][1];
   $('ozel-alan').hidden = k !== 'ozel';
   window.tabure?.setLeather(k, d, renk.value);
   mesajYaz();
 }
 dokuRadyo.forEach(r => r.addEventListener('change', () => deriSec(deri.value, r.value)));
-doku.addEventListener('change', () => deriSec(deri.value));
+doku.addEventListener('change', () => deriSec(deri.value, doku.value));
 radyolar.forEach(r => r.addEventListener('change', () => deriSec(r.value)));
 deri.addEventListener('change', () => deriSec(deri.value));
 renk.addEventListener('input', () => { renkSecildi = true; deriSec('ozel'); });
