@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild tabure.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../tabure.js" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

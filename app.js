@@ -3,31 +3,39 @@ const deriler = {
   bordo: ['Bordo kroko', 'Koyu bordo üzerinde derin kabartma. Loş ve koyu tonlu mekânlara yakışır.'],
   holo: ['Holografik gümüş', 'Pürüzsüz yüzey, baktığınız açıya göre değişen pastel yansımalar.'],
   gumus: ['Düz gümüş', 'Desensiz metalik deri ve belirgin dikiş. Krom ayakla aynı tonda.'],
-  ozel: ['Başka bir renk istiyorum'],
+  ozel: ['Başka bir renk istiyorum', 'Kroko dokuda dilediğiniz rengi deneyin. Hangi tonların üretilebildiğini mesajda netleştiririz.'],
 };
 const $ = id => document.getElementById(id);
-const sahne = $('deri'), deri = $('f-deri'), adet = $('f-adet'), yer = $('f-yer'), mesaj = $('f-mesaj'), durum = $('durum');
+const deri = $('f-deri'), adet = $('f-adet'), yer = $('f-yer'), mesaj = $('f-mesaj'), durum = $('durum'), renk = $('ozel-renk');
 const radyolar = [...document.querySelectorAll('input[name=deri]')];
+let renkSecildi = false;
 
 function mesajYaz() {
+  const ad = deriler[deri.value][0] + (deri.value === 'ozel' && renkSecildi ? ` (örnek renk: ${renk.value})` : '');
   mesaj.value = `Merhaba, profesyonel çalışma taburesi siparişi vermek istiyorum.
-Deri: ${deriler[deri.value][0]}
+Deri: ${ad}
 Adet: ${Math.max(1, parseInt(adet.value, 10) || 1)}
 Çalışma alanı: ${yer.value}`;
 }
-function sahneKur(k) {
-  sahne.dataset.leather = k;
+function deriSec(k) {
+  deri.value = k;
+  radyolar.find(r => r.value === k).checked = true;
   $('deri-aciklama').textContent = deriler[k][1];
-}
-radyolar.forEach(r => r.addEventListener('change', () => { sahneKur(r.value); deri.value = r.value; mesajYaz(); }));
-deri.addEventListener('change', () => {
-  const r = radyolar.find(r => r.value === deri.value);
-  if (r) { r.checked = true; sahneKur(r.value); }
+  $('ozel-alan').hidden = k !== 'ozel';
+  window.tabure?.setLeather(k, renk.value);
   mesajYaz();
-});
-$('ozel-renk').addEventListener('click', () => { deri.value = 'ozel'; mesajYaz(); });
+}
+radyolar.forEach(r => r.addEventListener('change', () => deriSec(r.value)));
+deri.addEventListener('change', () => deriSec(deri.value));
+renk.addEventListener('input', () => { renkSecildi = true; deriSec('ozel'); });
+document.addEventListener('tabure-hazir', () => { if (deri.value !== 'kroko') deriSec(deri.value); });
 adet.addEventListener('input', mesajYaz);
 yer.addEventListener('change', mesajYaz);
+
+const serit = $('serit');
+document.querySelectorAll('[data-yon]').forEach(b => b.addEventListener('click', () => {
+  serit.scrollBy({ left: b.dataset.yon * (serit.firstElementChild.offsetWidth + 20), behavior: 'smooth' });
+}));
 $('form').addEventListener('submit', e => e.preventDefault());
 
 // Copy first; the link itself opens the Instagram chat in a new tab.
@@ -45,6 +53,4 @@ $('gonder').addEventListener('click', () => {
 });
 
 // Browsers may restore form choices after a reload, so sync once.
-const secili = radyolar.find(r => r.checked);
-if (secili) { sahneKur(secili.value); deri.value = secili.value; }
-mesajYaz();
+deriSec(radyolar.find(r => r.checked)?.value || 'kroko');

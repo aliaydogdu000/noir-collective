@@ -20,8 +20,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{if(document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('uc-boyut')}catch(e){}</script>
+<link rel="modulepreload" href="tabure.js?v=1">
 <link rel="preload" href="font/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Noir Collective","url":"https://noircollective.store/","logo":"https://noircollective.store/apple-touch-icon.png","sameAs":["https://www.instagram.com/nqir.co/"]}
 </script>
@@ -33,107 +35,125 @@
 <a class="skip" href="#deri">İçeriğe geç</a>
 
 <header class="top">
-  <a class="logo" href="#ust" aria-label="Noir Collective ana sayfa"><img src="img/logo.svg" width="118" height="60" alt="Noir Collective"></a>
+  <a class="logo" href="#ust" aria-label="Noir Collective, başa dön"><img src="img/logo.svg" width="78" height="40" alt=""></a>
   <nav aria-label="Ana menü">
-    <a href="#deri">Deri seçenekleri</a>
-    <a href="#ozellikler">Özellikler</a>
-    <a href="#kutu">Kutu içeriği</a>
-    <a class="nav-cta" href="#siparis">Sipariş</a>
+    <a href="#katmanlar">Katmanlar</a>
+    <a href="#deri">Deriler</a>
+    <a href="#fotograflar">Fotoğraflar</a>
+    <a href="#teknik">Teknik özellikler</a>
   </nav>
+  <a class="btn small" href="#siparis">Sipariş ver</a>
 </header>
 
 <main id="ust">
 
-<section class="scene hero" style="--l:url(img/siyah-kroko-sol.png);--r:url(img/siyah-kroko-sag.png);--c:#0c0c0c">
-  <div class="copy">
-    <h1>Uzun seansın taburesi.</h1>
-    <p class="lead">40 cm oturma yüzeyi, kalın sünger, ayarlanabilir yükseklik. Derisini siz seçin, stüdyonuza göre hazırlayalım.</p>
-    <p class="price"><b>6.499 TL</b><span>Kişiye özel üretim, teslimat 7–14 iş günü</span></p>
-    <p class="acts"><a class="btn" href="#siparis">Sipariş için yazın</a><a class="more" href="#deri">Derileri görün</a></p>
+<div class="track" data-tone="light">
+  <div class="view" aria-hidden="true">
+    <canvas></canvas>
+    <svg></svg>
+    <img class="still" src="img/siyah-kroko-1122.webp" srcset="img/siyah-kroko-640.webp 640w,img/siyah-kroko-1122.webp 1122w" sizes="100vw" width="1122" height="1402" alt="" loading="lazy">
   </div>
-  <img class="photo" src="img/siyah-kroko-1122.webp" srcset="img/siyah-kroko-640.webp 640w,img/siyah-kroko-1122.webp 1122w" sizes="(max-width:900px) 100vw,80vh" width="1122" height="1402" fetchpriority="high" alt="Siyah fonda gümüş kroko deri döşemeli, krom ayaklı, beş tekerlekli çalışma taburesi">
-</section>
+  <div class="chapters">
+    <section class="ch hero"><div class="pin"><div class="copy">
+      <h1>Uzun seansın taburesi.</h1>
+      <p class="sub">Kişiye özel üretilir, 7–14 iş gününde teslim edilir. 6.499&nbsp;TL</p>
+      <p class="acts"><a class="btn" href="#siparis">Sipariş ver</a><a class="more" href="#deri">Derisini seçin</a></p>
+    </div></div></section>
 
-<section class="scene stage" id="deri" data-leather="kroko" aria-labelledby="deri-h">
-  <div class="room" data-room="kroko" style="--l:url(img/lila-kroko-sol.png);--r:url(img/lila-kroko-sag.png)"><img class="photo" src="img/lila-kroko-1122.webp" srcset="img/lila-kroko-640.webp 640w,img/lila-kroko-1122.webp 1122w" sizes="(max-width:900px) 100vw,80vh" width="1122" height="1402" loading="lazy" alt="Gümüş kroko deri döşemeli tabure, lila fonda"></div>
-  <div class="room" data-room="bordo" style="--l:url(img/bordo-kroko-sol.png);--r:url(img/bordo-kroko-sag.png)"><img class="photo" src="img/bordo-kroko-1122.webp" srcset="img/bordo-kroko-640.webp 640w,img/bordo-kroko-1122.webp 1122w" sizes="(max-width:900px) 100vw,80vh" width="1122" height="1402" loading="lazy" alt="Bordo kroko deri döşemeli tabure, koyu fonda"></div>
-  <div class="room" data-room="holo" style="--l:url(img/yesil-holografik-sol.png);--r:url(img/yesil-holografik-sag.png)"><img class="photo" src="img/yesil-holografik-1122.webp" srcset="img/yesil-holografik-640.webp 640w,img/yesil-holografik-1122.webp 1122w" sizes="(max-width:900px) 100vw,80vh" width="1122" height="1402" loading="lazy" alt="Holografik gümüş deri döşemeli tabure, yeşil fonda"></div>
-  <div class="room" data-room="gumus" style="--l:url(img/celik-gumus-sol.png);--r:url(img/celik-gumus-sag.png)"><img class="photo" src="img/celik-gumus-1122.webp" srcset="img/celik-gumus-640.webp 640w,img/celik-gumus-1122.webp 1122w" sizes="(max-width:900px) 100vw,80vh" width="1122" height="1402" loading="lazy" alt="Düz gümüş deri döşemeli tabure, çelik fonda"></div>
-  <div class="copy">
-    <h2 id="deri-h">Derisini seçin, mekânınıza uysun.</h2>
-    <fieldset class="picker">
-      <legend>Deri</legend>
-      <label><input type="radio" name="deri" value="kroko" checked><img src="img/doku-kroko.webp" width="72" height="72" alt=""><span>Gümüş kroko</span></label>
-      <label><input type="radio" name="deri" value="bordo"><img src="img/doku-bordo.webp" width="72" height="72" alt=""><span>Bordo kroko</span></label>
-      <label><input type="radio" name="deri" value="holo"><img src="img/doku-holo.webp" width="72" height="72" alt=""><span>Holografik</span></label>
-      <label><input type="radio" name="deri" value="gumus"><img src="img/doku-gumus.webp" width="72" height="72" alt=""><span>Düz gümüş</span></label>
-    </fieldset>
-    <p class="about" id="deri-aciklama" aria-live="polite">Metalik yüzeyde timsah dokusu. Işığı en çok yakalayan seçenek.</p>
-    <p class="note">Aklınızda başka bir renk mi var? <a href="#siparis" id="ozel-renk">Bize yazın</a>, döşeme özelleştirilebilir.</p>
-  </div>
-</section>
+    <section class="ch end" id="katmanlar"><div class="pin"><div class="copy">
+      <h2>Deri, sizin seçiminiz.</h2>
+      <p>Metalik kroko, bordo kroko, holografik ya da düz gümüş. Döşeme, stüdyonuza göre özelleştirilir.</p>
+    </div></div></section>
 
-<section class="scene flip specs" id="ozellikler" aria-labelledby="oz-h" style="--l:url(img/bordo-olcu-sag.png);--r:url(img/bordo-olcu-sag.png);--c:#463d2c">
-  <div class="photo measured">
-    <img src="img/bordo-olcu-1122.webp" srcset="img/bordo-olcu-640.webp 640w,img/bordo-olcu-1122.webp 1122w" sizes="(max-width:900px) 100vw,80vh" width="1122" height="1402" loading="lazy" alt="Bordo kroko tabure önden görünüm, ölçüleriyle">
-    <svg viewBox="0 0 1122 1402" role="img" aria-label="Oturma çapı 40 cm, sünger kalınlığı yaklaşık 10–11 cm, ayak çapı 65 cm">
-      <path d="M212 160v36M914 160v36M212 178H914M948 296h36M948 484h36M966 296V484M82 1236v36M1046 1236v36M82 1254H1046"/>
-      <text x="563" y="146" text-anchor="middle">Ø 40 cm</text>
-      <text class="yan" x="990" y="386">10–11</text><text class="yan" x="990" y="430">cm</text>
-      <text x="564" y="1322" text-anchor="middle">Ø 65 cm</text>
-    </svg>
-  </div>
-  <div class="copy">
-    <h2 id="oz-h">Kalkmadan çalışın.</h2>
-    <dl>
-      <div><dt>Yükseklik</dt><dd>Oturağın altındaki kolla pistonu serbest bırakın, çalışma pozisyonunuza göre alçaltın ya da yükseltin.</dd></div>
-      <div><dt>Dönüş</dt><dd>Oturak 360° döner. Mekanizma 2 yıl garantilidir.</dd></div>
-      <div><dt>Hareket</dt><dd>Beş tekerlek sessiz ve akıcıdır, zemini çizmez.</dd></div>
-      <div><dt>Oturma</dt><dd>Geniş yüzey ve kalın sünger, uzun oturumlarda rahatlığını korur.</dd></div>
-      <div><dt>Ayak</dt><dd>Parlak metal örümcek ayak, yoğun günlük kullanım için tasarlandı.</dd></div>
-    </dl>
-  </div>
-</section>
+    <section class="ch"><div class="pin"><div class="copy">
+      <h2>Altında kalın sünger.</h2>
+      <p>40 cm’lik geniş yüzey ve 10–11 cm dolgu, uzun oturumlarda rahatlığını korur.</p>
+    </div></div></section>
 
-<section class="who" aria-labelledby="kim-h">
-  <div class="who-copy">
-    <h2 id="kim-h">Oturarak çalışanlar için</h2>
-    <ul>
-      <li><b>Dövme stüdyoları</b><span>Saatler süren seanslarda rahat oturum</span></li>
-      <li><b>Güzellik merkezleri</b><span>Arka arkaya randevularda kolay hareket</span></li>
-      <li><b>Tırnak stüdyoları</b><span>Masaya göre ayarlanan yükseklik</span></li>
-      <li><b>Diş klinikleri</b><span>Koltuğun çevresinde kalkmadan dönüş</span></li>
-      <li><b>Ofis ve atölyeler</b><span>Uzun süre oturulan her çalışma alanı</span></li>
-    </ul>
-  </div>
-  <img src="img/traverten-gumus-1122.webp" srcset="img/traverten-gumus-640.webp 640w,img/traverten-gumus-1122.webp 1122w" sizes="(max-width:900px) 100vw,50vw" width="1122" height="1402" loading="lazy" alt="Gün ışığı alan traverten zeminde düz gümüş deri tabure">
-</section>
+    <section class="ch end"><div class="pin"><div class="copy">
+      <h2>Kalkmadan dönün.</h2>
+      <p>Döner mekanizma 360° hareket eder. Yüksekliği yanındaki kolla ayarlarsınız. Mekanizma 2 yıl garantilidir.</p>
+    </div></div></section>
 
-<section class="box" id="kutu" aria-labelledby="kutu-h">
-  <div class="box-head">
-    <h2 id="kutu-h">Kutudan ne çıkıyor?</h2>
-    <p>Altı parça, tek koli. Vidalar kutuda gelir, kurulumu kısa sürer. Koli ölçüsü 65&nbsp;×&nbsp;65&nbsp;×&nbsp;20&nbsp;cm.</p>
+    <section class="ch"><div class="pin"><div class="copy">
+      <h2>Boyunu siz belirleyin.</h2>
+      <p>Kolu çekince piston serbest kalır. Çalışma pozisyonunuza göre alçaltın ya da yükseltin.</p>
+    </div></div></section>
+
+    <section class="ch end"><div class="pin"><div class="copy">
+      <h2>Beş kollu metal ayak.</h2>
+      <p>65 cm çapında, parlak metal. Yoğun günlük kullanım için tasarlandı.</p>
+    </div></div></section>
+
+    <section class="ch"><div class="pin"><div class="copy">
+      <h2>Zemini çizmeyen tekerlekler.</h2>
+      <p>Beş tekerlek sessiz ve akıcı döner. Koltuğun ya da masanın çevresinde ayağa kalkmadan dolaşırsınız.</p>
+    </div></div></section>
+
+    <section class="ch layers"><div class="pin"><div class="copy">
+      <h2>Katman katman.</h2>
+    </div></div></section>
+
+    <section class="ch pick" id="deri"><div class="pin"><div class="copy"><div class="panel">
+      <h2>Derisini seçin.</h2>
+      <fieldset class="picker">
+        <legend>Deri</legend>
+        <label><input type="radio" name="deri" value="kroko" checked><img src="img/doku-kroko.webp" width="64" height="64" alt=""><span>Gümüş kroko</span></label>
+        <label><input type="radio" name="deri" value="bordo"><img src="img/doku-bordo.webp" width="64" height="64" alt=""><span>Bordo kroko</span></label>
+        <label><input type="radio" name="deri" value="holo"><img src="img/doku-holo.webp" width="64" height="64" alt=""><span>Holografik</span></label>
+        <label><input type="radio" name="deri" value="gumus"><img src="img/doku-gumus.webp" width="64" height="64" alt=""><span>Düz gümüş</span></label>
+        <label><input type="radio" name="deri" value="ozel"><i class="wheel"></i><span>Başka renk</span></label>
+      </fieldset>
+      <p class="about" id="deri-aciklama" aria-live="polite">Metalik yüzeyde timsah dokusu. Işığı en çok yakalayan seçenek.</p>
+      <p class="own" id="ozel-alan" hidden><label for="ozel-renk">Denemek istediğiniz renk</label><input type="color" id="ozel-renk" value="#1f4d3a"></p>
+      <p class="acts"><a class="btn" href="#siparis">Bu deriyle sipariş ver</a></p>
+      <p class="hint">Çevirmek için sürükleyin. 3B görüntü temsilidir.</p>
+    </div></div></div></section>
   </div>
-  <ul class="parts">
-    <li><img src="img/parca-sunger.webp" width="440" height="204" loading="lazy" alt=""><b>Oturma süngeri</b><span>Ø 40 cm, kalınlık <i>~10–11&nbsp;cm</i></span></li>
-    <li><img src="img/parca-ayak.webp" width="456" height="208" loading="lazy" alt=""><b>Örümcek ayak</b><span>Ø 65 cm</span></li>
-    <li><img src="img/parca-piston.webp" width="464" height="184" loading="lazy" alt=""><b>Yükseklik ayarlı piston</b><span>Alçalır, yükselir</span></li>
-    <li><img src="img/parca-mekanizma.webp" width="392" height="184" loading="lazy" alt=""><b>Döner mekanizma</b><span>Yuvarlak</span></li>
-    <li><img src="img/parca-tekerlek.webp" width="388" height="152" loading="lazy" alt=""><b>Tekerlek seti</b><span>5 adet</span></li>
-    <li><img src="img/parca-vida.webp" width="312" height="164" loading="lazy" alt=""><b>Montaj vidaları</b><span>4 adet</span></li>
+</div>
+
+<section class="photos" id="fotograflar" aria-labelledby="foto-h">
+  <div class="row-head"><h2 id="foto-h">Yakından bakın.</h2>
+    <div class="arrows"><button type="button" data-yon="-1" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-yon="1" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <ul class="strip" id="serit" tabindex="0" aria-label="Ürün fotoğrafları">
+    <li><figure><img src="img/traverten-gumus-1122.webp" srcset="img/traverten-gumus-640.webp 640w,img/traverten-gumus-1122.webp 1122w" sizes="(max-width:900px) 78vw,460px" width="1122" height="1402" loading="lazy" alt="Gün ışığı alan traverten zeminde düz gümüş deri tabure"><figcaption>Düz gümüş</figcaption></figure></li>
+    <li><figure><img src="img/bordo-kroko-1122.webp" srcset="img/bordo-kroko-640.webp 640w,img/bordo-kroko-1122.webp 1122w" sizes="(max-width:900px) 78vw,460px" width="1122" height="1402" loading="lazy" alt="Bordo kroko deri döşemeli tabure, koyu fonda"><figcaption>Bordo kroko</figcaption></figure></li>
+    <li><figure><img src="img/lila-kroko-1122.webp" srcset="img/lila-kroko-640.webp 640w,img/lila-kroko-1122.webp 1122w" sizes="(max-width:900px) 78vw,460px" width="1122" height="1402" loading="lazy" alt="Gümüş kroko deri döşemeli tabure, lila fonda"><figcaption>Gümüş kroko</figcaption></figure></li>
+    <li><figure><img src="img/yesil-holografik-1122.webp" srcset="img/yesil-holografik-640.webp 640w,img/yesil-holografik-1122.webp 1122w" sizes="(max-width:900px) 78vw,460px" width="1122" height="1402" loading="lazy" alt="Holografik gümüş deri döşemeli tabure, yeşil fonda"><figcaption>Holografik</figcaption></figure></li>
+    <li><figure><img src="img/siyah-kroko-1122.webp" srcset="img/siyah-kroko-640.webp 640w,img/siyah-kroko-1122.webp 1122w" sizes="(max-width:900px) 78vw,460px" width="1122" height="1402" loading="lazy" alt="Siyah fonda gümüş kroko deri döşemeli tabure"><figcaption>Gümüş kroko</figcaption></figure></li>
+    <li><figure><img src="img/celik-gumus-1122.webp" srcset="img/celik-gumus-640.webp 640w,img/celik-gumus-1122.webp 1122w" sizes="(max-width:900px) 78vw,460px" width="1122" height="1402" loading="lazy" alt="Düz gümüş deri döşemeli tabure, çelik fonda"><figcaption>Düz gümüş</figcaption></figure></li>
   </ul>
 </section>
 
-<section class="scene flip order" id="siparis" aria-labelledby="sip-h" style="--l:url(img/kobalt-kroko-sag.png);--r:url(img/kobalt-kroko-sag.png);--c:#142c66">
-  <img class="photo" src="img/kobalt-kroko-1122.webp" srcset="img/kobalt-kroko-640.webp 640w,img/kobalt-kroko-1122.webp 1122w" sizes="(max-width:900px) 100vw,80vh" width="1122" height="1402" loading="lazy" alt="Kobalt mavi fonda gümüş kroko tabure">
-  <div class="copy">
+<section class="who" aria-labelledby="kim-h">
+  <h2 id="kim-h">Oturarak çalışan herkes için.</h2>
+  <ul>
+    <li><b>Dövme stüdyoları</b><span>Saatler süren seanslarda rahat oturum</span></li>
+    <li><b>Güzellik merkezleri</b><span>Arka arkaya randevularda kolay hareket</span></li>
+    <li><b>Tırnak stüdyoları</b><span>Masaya göre ayarlanan yükseklik</span></li>
+    <li><b>Diş klinikleri</b><span>Koltuğun çevresinde kalkmadan dönüş</span></li>
+    <li><b>Ofis ve atölyeler</b><span>Uzun süre oturulan her çalışma alanı</span></li>
+  </ul>
+</section>
+
+<section class="specs" id="teknik" aria-labelledby="teknik-h">
+  <h2 id="teknik-h">Teknik özellikler</h2>
+  <dl>
+    <div><dt>Ölçüler</dt><dd>Oturma çapı 40 cm<br>Sünger kalınlığı yaklaşık 10–11 cm<br>Ayak çapı 65 cm</dd></div>
+    <div><dt>Hareket</dt><dd>Kolla ayarlanan pistonlu yükseklik<br>360° dönen oturak<br>Zemini çizmeyen 5 tekerlek</dd></div>
+    <div><dt>Kutu içeriği</dt><dd>Oturma süngeri, örümcek ayak, yükseklik ayarlı piston, döner mekanizma, 5 tekerlek, 4 montaj vidası</dd></div>
+    <div><dt>Koli</dt><dd>65 × 65 × 20 cm, tek koli</dd></div>
+    <div><dt>Teslimat</dt><dd>Kişiye özel üretim, 7–14 iş günü</dd></div>
+    <div><dt>Garanti</dt><dd>Mekanizma için 2 yıl</dd></div>
+    <div><dt>Fiyat</dt><dd>6.499 TL</dd></div>
+  </dl>
+</section>
+
+<section class="order" id="siparis" aria-labelledby="sip-h">
+  <img src="img/kobalt-kroko-1122.webp" srcset="img/kobalt-kroko-640.webp 640w,img/kobalt-kroko-1122.webp 1122w" sizes="(max-width:900px) 100vw,50vw" width="1122" height="1402" loading="lazy" alt="Kobalt mavi fonda gümüş kroko tabure">
+  <div class="order-copy">
     <h2 id="sip-h">Siparişinizi mesajla verin.</h2>
-    <p>Her tabure kişiye özel hazırlanır. Seçiminizi yapın, mesajınız hazır olsun.</p>
-    <dl class="facts">
-      <div><dt>Fiyat</dt><dd>6.499 TL</dd></div>
-      <div><dt>Teslimat</dt><dd>7–14 iş günü</dd></div>
-      <div><dt>Mekanizma</dt><dd>2 yıl garanti</dd></div>
-    </dl>
+    <p>Seçiminizi yapın, mesajınız hazır olsun. Tabure 6.499 TL, teslimat 7–14 iş günü.</p>
     <form id="form">
       <div class="f"><label for="f-deri">Deri</label>
         <select id="f-deri"><option value="kroko">Gümüş kroko</option><option value="bordo">Bordo kroko</option><option value="holo">Holografik gümüş</option><option value="gumus">Düz gümüş</option><option value="ozel">Başka bir renk istiyorum</option></select></div>
@@ -145,7 +165,7 @@ Deri: Gümüş kroko
 Adet: 1
 Çalışma alanı: Dövme stüdyosu</textarea></div>
     </form>
-    <a class="btn light" id="gonder" href="https://ig.me/m/nqir.co" target="_blank" rel="noopener">Mesajı kopyala ve Instagram'ı aç</a>
+    <a class="btn light" id="gonder" href="https://ig.me/m/nqir.co" target="_blank" rel="noopener">Mesajı kopyala ve Instagram’ı aç</a>
     <p class="note" id="durum" role="status">Mesaj kopyalanır, açılan sohbete yapıştırıp gönderirsiniz.</p>
   </div>
 </section>
@@ -153,10 +173,11 @@ Adet: 1
 </main>
 
 <footer>
-  <img src="img/logo.svg" width="235" height="120" loading="lazy" alt="Noir Collective">
+  <img src="img/logo.svg" width="157" height="80" loading="lazy" alt="Noir Collective">
   <p><a href="https://www.instagram.com/nqir.co/" target="_blank" rel="noopener">Instagram: @nqir.co</a></p>
   <p>© 2026 Noir Collective</p>
 </footer>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
+<script type="module" src="tabure.js?v=1" onerror="document.documentElement.classList.remove('uc-boyut')"></script>
 </body>
 </html>
